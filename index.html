@@ -119,7 +119,13 @@
             border-radius: 4px;
         }
 
+        .buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
         .btn {
+            flex: 1;
             display: block;
             text-align: center;
             background-color: var(--accent);
@@ -147,12 +153,11 @@
 
     <header>
         <h1><span>szabi0243</span> // Certifications</h1>
-        <p class="subtitle">A repository of backend software engineering certifications and architecture milestones.</p>
+        <p class="subtitle">Certificates in software testing, programming and developer tools.</p>
     </header>
 
     <main>
-        <div class="grid" id="certs-grid">
-            </div>
+        <div class="grid" id="certs-grid"></div>
     </main>
 
     <footer>
@@ -161,6 +166,17 @@
 
     <script>
         const certifications = [
+            {
+                title: "Junior Software Tester (324 hours)",
+                platform: "ProgMasters",
+                date: "December 17, 2026",
+                id: "T/2026/462644-1",
+                documents: [
+                    { label: "Certificate (EN)", file: "progmasters_certificate_en.png" },
+                    { label: "Tanúsítvány (HU)", file: "progmasters_tanusitvany_hu.png" }
+                ],
+                topics: ["Manual Testing", "Test Design", "Test Documentation", "Jira & Zephyr", "SQL", "ISTQB CTFL 4.0"]
+            },
             {
                 title: "Learn Git",
                 platform: "Boot.dev",
@@ -197,19 +213,24 @@
 
         function renderCertificates() {
             const grid = document.getElementById('certs-grid');
-            grid.innerHTML = certifications.map(cert => `
+            grid.innerHTML = certifications.map(cert => {
+                const docs = cert.documents || [{ label: "View Certificate Document", file: cert.image }];
+                const shortId = cert.id.length > 16 ? cert.id.substring(0, 8) + "..." : cert.id;
+                return `
                 <div class="card">
                     <div class="card-content">
                         <span class="badge">${cert.platform}</span>
                         <h2>${cert.title}</h2>
-                        <div class="meta">Completed: ${cert.date} <br> ID: ${cert.id.substring(0, 8)}...</div>
+                        <div class="meta">Completed: ${cert.date} <br> ID: ${shortId}</div>
                         <div class="topics">
                             ${cert.topics.map(t => `<span class="topic-tag">${t}</span>`).join('')}
                         </div>
-                        <a href="${cert.image}" target="_blank" class="btn">View Certificate Document</a>
+                        <div class="buttons">
+                            ${docs.map(d => `<a href="${d.file}" target="_blank" class="btn">${d.label}</a>`).join('')}
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
         renderCertificates();
